@@ -646,6 +646,8 @@ $('maGo').addEventListener('click', async function () {
     maLog('Отчёт собран: ' + rep.stats.facts + ' показов, ' + rep.stats.cities + ' город(а/ов)' +
       (rep.stats.hasPlan ? ', выполнение — ' + pct(rep.stats.budgetRatio) + '% бюджет / ' +
         pct(rep.stats.otsRatio) + '% OTS' : ' (без плана)'), 'ok');
+    if (rep.stats.noPlanCities.length) maLog('В плане нет строки для: ' + rep.stats.noPlanCities.join(', ') +
+      ' — в своде у них план 0', 'warn');
 
     maProgress(true, 'Упаковываю xlsx…', 0);
     maResultBlob = await L.writeXlsxDeflate(rep.sheets, function (i, n) {
